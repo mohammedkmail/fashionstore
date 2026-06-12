@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "276326291290",
+    "project_id": "fashion-store-1a5d2",
+    "storage_bucket": "fashion-store-1a5d2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276326291290:android:716f302afa1451cfa30563",
+        "android_client_info": {
+          "package_name": "com.example.modeno_mens_fashion_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQL2NwF0jAjqXIeTcIEpf1aOy3s7_RJuI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276326291290:android:ea40e0d7c7170597a30563",
+        "android_client_info": {
+          "package_name": "com.fashionstore.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQL2NwF0jAjqXIeTcIEpf1aOy3s7_RJuI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

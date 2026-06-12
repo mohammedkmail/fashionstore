@@ -14,7 +14,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 3), () {
       if (!mounted) return;
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const OnboardingPage()));
     });
@@ -29,10 +29,14 @@ class _SplashPageState extends State<SplashPage> {
           children: [
             AppLogo(width: 300,height: 500),
             SizedBox(height: 18),
-            Text('Premium menswear crafted for you', style: TextStyle(color: AppColors.textMuted)),
+            Text('Welcome in ourStore ', style: TextStyle(color: AppColors.textMuted)),
           ],
         ),
       ),
     );
   }
 }
+
+
+
+

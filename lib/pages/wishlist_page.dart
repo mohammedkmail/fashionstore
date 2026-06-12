@@ -1,51 +1,66 @@
 import 'package:flutter/material.dart';
-import '../data/app_data.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../models/product.dart';
 import '../widgets/product_card.dart';
 
-class WishlistPage extends StatefulWidget {
+class WishlistPage extends StatelessWidget {
   const WishlistPage({super.key});
 
   @override
-  State<WishlistPage> createState() => _WishlistPageState();
-}
-
-class _WishlistPageState extends State<WishlistPage> {
-  @override
   Widget build(BuildContext context) {
+    final uid = FirebaseAuth.instance.currentUser!.uid;
+
+    final wishlistRef = FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .collection('wishlist');
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Wishlist'),
         centerTitle: true,
       ),
 
-      body: AppData.wishlist.isEmpty
-          ? const Center(
-        child: Text(
-          'Your wishlist is empty',
-          style: TextStyle(fontSize: 18),
-        ),
-      )
-          : GridView.builder(
-        padding: const EdgeInsets.all(18),
-        itemCount: AppData.wishlist.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 14,
-          crossAxisSpacing: 14,
-          childAspectRatio: .66,
-        ),
-        itemBuilder: (_, i) {
-          final product = AppData.wishlist[i];
+      body: StreamBuilder<QuerySnapshot>(
+        stream: wishlistRef.snapshots(),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
 
-          return Dismissible(
-            key: ValueKey(product),
-            direction: DismissDirection.endToStart,
-            onDismissed: (_) {
-              setState(() {
-                AppData.wishlist.remove(product);
-              });
+          final wishlist = snapshot.data!.docs.map((doc) {
+            final data = doc.data() as Map<String, dynamic>;
+            return Product.fromFirestore(data);
+          }).toList();
+
+          if (wishlist.isEmpty) {
+            return const Center(
+              child: Text(
+                'Your wishlist is empty',
+                style: TextStyle(fontSize: 18),
+              ),
+            );
+          }
+
+          return GridView.builder(
+            padding: const EdgeInsets.all(18),
+            itemCount: wishlist.length,
+            gridDelegate:
+            const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: .66,
+            ),
+            itemBuilder: (_, i) {
+              return ProductCard(
+                product: wishlist[i],
+              );
             },
-            child: ProductCard(product: product),
           );
         },
       ),
